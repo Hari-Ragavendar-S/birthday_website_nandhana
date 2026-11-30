@@ -142,6 +142,7 @@ function PhotoPopup({ continent, onClose }) {
             src={continent.photo} 
             alt={continent.name}
             className={continent.name === 'Africa' ? 'photo-portrait' : ''}
+            loading="lazy"
           />
         </div>
       </div>

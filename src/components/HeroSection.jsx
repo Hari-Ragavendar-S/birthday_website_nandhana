@@ -53,7 +53,7 @@ const MagneticImage = ({ src, alt }) => {
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.3 }}
     >
-      <img src={src} alt={alt} className="hero-photo" />
+      <img src={src} alt={alt} className="hero-photo" loading="lazy" />
     </motion.div>
   )
 }
