@@ -1,15 +1,14 @@
-.timeline-section-scroll {
-  height: 300vh; /* Extra height for scroll */
+.timeline-section {
+  min-height: 100vh;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 4vw, 2rem);
   position: relative;
   background: linear-gradient(180deg, #FFF4E5 0%, #FFE5CC 50%, #FFF4E5 100%);
 }
 
-.timeline-scroll-header {
-  position: sticky;
-  top: 2rem;
+/* Header */
+.timeline-header {
   text-align: center;
-  z-index: 10;
-  padding: 2rem 1rem;
+  margin-bottom: clamp(4rem, 8vw, 6rem);
 }
 
 .timeline-main-title {
@@ -22,108 +21,163 @@
   text-shadow: 0 2px 20px rgba(122, 48, 37, 0.15);
 }
 
-.timeline-scroll-container {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+/* Timeline Container */
+.timeline-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  padding: 2rem 0;
 }
 
-.timeline-scroll-image {
+/* Vertical Center Line */
+.timeline-vertical-line {
   position: absolute;
-  top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(280px, 50vw, 400px);
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, 
+    rgba(122, 48, 37, 0.3) 0%, 
+    rgba(122, 48, 37, 0.6) 50%,
+    rgba(122, 48, 37, 0.3) 100%
+  );
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* Timeline Item */
+.timeline-item {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
   gap: 2rem;
-  will-change: transform, opacity;
 }
 
-.timeline-scroll-image.timeline-final {
-  flex-direction: column;
-  gap: 1.5rem;
+/* Reverse layout for first item (Photo LEFT, Text RIGHT) */
+.timeline-item.timeline-reverse .timeline-photo-side {
+  order: 1;
+  padding-left: 0;
+  padding-right: 2.5rem;
+  justify-content: flex-end;
 }
 
-.timeline-image {
+.timeline-item.timeline-reverse .timeline-text-side {
+  order: 3;
+  padding-right: 0;
+  padding-left: 2.5rem;
+  justify-content: flex-start;
+}
+
+/* Dot on the line */
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #7A3025;
+  border: 4px solid #FFF4E5;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(122, 48, 37, 0.4);
+}
+
+/* Text Side (LEFT) */
+.timeline-text-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2.5rem;
+  min-height: 150px;
+}
+
+/* Photo Side (RIGHT) */
+.timeline-photo-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 2.5rem;
+}
+
+/* Smaller Photo */
+.timeline-photo {
   width: 100%;
+  max-width: 160px;
   height: auto;
   aspect-ratio: 9 / 16;
   object-fit: cover;
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  border: 6px solid #7A3025;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  border: 4px solid #7A3025;
   box-shadow: 
-    0 20px 60px rgba(122, 48, 37, 0.4),
-    0 8px 25px rgba(0, 0, 0, 0.15);
+    0 15px 40px rgba(122, 48, 37, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.timeline-scroll-text {
+.timeline-photo:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 20px 50px rgba(122, 48, 37, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Text Description */
+.timeline-description {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   font-weight: 600;
   color: #3D1810;
-  text-align: center;
   margin: 0;
   line-height: 1.6;
   letter-spacing: 0.01em;
-  padding: 0 2rem;
+  text-align: right;
   text-shadow: 0 2px 8px rgba(61, 24, 16, 0.1);
-  max-width: 600px;
+  max-width: 350px;
 }
 
-.timeline-final-content {
+/* Journey Content - Right side of 3rd photo */
+.timeline-journey-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  will-change: transform, opacity;
-}
-
-.timeline-line {
-  width: 3px;
-  height: 100px;
-  background: linear-gradient(180deg, 
-    rgba(122, 48, 37, 0.6) 0%, 
-    rgba(122, 48, 37, 0.3) 100%
-  );
-  margin: 0 auto;
-}
-
-.timeline-text-container {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2vw, 1.5rem);
+  gap: 1rem;
+  text-align: left;
+  max-width: 350px;
   width: 100%;
-  max-width: 600px;
 }
 
-.timeline-text {
+.timeline-journey-text {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   font-weight: 600;
   color: #3D1810;
-  text-align: center;
   margin: 0;
   line-height: 1.6;
   letter-spacing: 0.01em;
-  padding: 0 1.5rem;
   text-shadow: 0 2px 8px rgba(61, 24, 16, 0.1);
+  text-align: left;
+}
+
+/* Forever & Always Section - Centered Below Timeline */
+.timeline-forever-section {
+  margin-top: clamp(4rem, 8vw, 6rem);
+  text-align: center;
+  padding: 0 1rem;
 }
 
 .timeline-footer {
-  text-align: center;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
+  text-align: center !important;
+  width: 100%;
 }
 
 .timeline-forever {
   font-family: 'Dancing Script', cursive;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2.2rem, 5.5vw, 3.5rem);
   font-weight: 700;
   color: #7A3025;
   margin: 0 0 0.5rem 0;
@@ -132,7 +186,7 @@
 
 .timeline-signature {
   font-family: 'Dancing Script', cursive;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
   font-weight: 600;
   color: #5A2318;
   margin: 0;
@@ -140,85 +194,124 @@
   text-shadow: 0 2px 10px rgba(90, 35, 24, 0.15);
 }
 
-.scroll-indicator {
-  position: fixed;
-  bottom: 3rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: #7A3025;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  opacity: 0.7;
-  z-index: 5;
-}
-
-.scroll-arrow {
-  font-size: 1.5rem;
-  color: #F6A04D;
-}
-
-/* Mobile optimizations */
+/* Mobile Responsive */
 @media (max-width: 768px) {
-  .timeline-scroll-header {
-    padding: 1.5rem 1rem;
+  .timeline-container {
+    padding-left: 1.5rem;
+    padding-right: 0;
   }
 
-  .timeline-scroll-image {
-    width: clamp(240px, 60vw, 320px);
-    gap: 1.5rem;
+  .timeline-vertical-line {
+    left: 0.75rem;
   }
 
-  .timeline-line {
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-dot {
+    left: 0.75rem;
+    top: 1rem;
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+  }
+
+  .timeline-text-side {
+    order: 2;
+    padding-right: 0;
+    padding-left: 2.5rem;
+    justify-content: flex-start;
+    min-height: auto;
+  }
+
+  .timeline-photo-side {
+    order: 1;
+    padding-left: 2.5rem;
+    padding-right: 0;
+  }
+
+  .timeline-photo {
+    max-width: 140px;
+  }
+
+  .timeline-description {
+    text-align: left;
+    font-size: 1.1rem;
+  }
+
+  .timeline-journey-content {
+    text-align: left;
+    width: 100%;
+  }
+
+  .timeline-footer {
+    text-align: center !important;
+  }
+
+  .timeline-journey-line {
     height: 80px;
-  }
-
-  .timeline-scroll-text {
-    font-size: 1.3rem;
-    padding: 0 1rem;
-  }
-
-  .timeline-text {
-    font-size: 1.2rem;
-    padding: 0 1rem;
-  }
-
-  .scroll-indicator {
-    bottom: 2rem;
-    font-size: 0.8rem;
   }
 }
 
 @media (max-width: 480px) {
-  .timeline-scroll-image {
-    width: clamp(220px, 65vw, 280px);
-    gap: 1rem;
+  .timeline-section {
+    padding: 3rem 1rem;
   }
 
-  .timeline-line {
-    height: 60px;
+  .timeline-container {
+    padding-left: 1rem;
+  }
+
+  .timeline-vertical-line {
+    left: 0.5rem;
     width: 2px;
   }
 
-  .timeline-scroll-text {
+  .timeline-dot {
+    left: 0.5rem;
+    width: 14px;
+    height: 14px;
+  }
+
+  .timeline-text-side,
+  .timeline-photo-side {
+    padding-left: 2rem;
+  }
+
+  .timeline-photo {
+    max-width: 120px;
+  }
+
+  .timeline-description {
+    font-size: 1rem;
+  }
+
+  .timeline-journey-content {
+    text-align: left;
+    width: 100%;
+  }
+
+  .timeline-footer {
+    text-align: center !important;
+  }
+
+  .timeline-journey-text {
     font-size: 1.2rem;
   }
 
-  .timeline-text {
-    font-size: 1.1rem;
+  .timeline-journey-line {
+    height: 60px;
   }
 
   .timeline-forever {
-    font-size: 1.8rem;
+    font-size: 2rem;
   }
 
   .timeline-signature {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
   }
 }
