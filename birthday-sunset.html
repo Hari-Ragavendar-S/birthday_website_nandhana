@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nandhana 🧡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;600&family=Poppins:wght@400;600&family=Nunito:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #F9DCC1;
+            font-family: 'Poppins', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .stage {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            overflow: hidden;
+            transition: clip-path 0.97s cubic-bezier(0.22, 0.8, 0.3, 1);
+        }
+
+        .slide.active {
+            display: block;
+            z-index: 2;
+        }
+
+        .slide.next {
+            display: block;
+            z-index: 1;
+        }
+
+        .frame {
+            position: absolute;
+            width: calc(var(--u) * 1440);
+            height: calc(var(--u) * 900);
+            left: 50%;
+            top: calc(50% + var(--fy, 0px));
+            transform: translate(-50%, -50%);
+        }
+
+        .layer {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.97s cubic-bezier(0.22, 0.8, 0.3, 1);
+        }
+
+        .word-layer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word {
+            font-family: 'Dancing+Script', cursive;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+            line-height: 1;
+            text-shadow: 
+                0 0 calc(var(--u) * 40) rgba(201, 107, 67, 0.8),
+                0 calc(var(--u) * 4) calc(var(--u) * 25) rgba(0, 0, 0, 0.5),
+                -2px -2px 0 rgba(168, 93, 59, 0.8),
+                2px -2px 0 rgba(168, 93, 59, 0.8),
+                -2px 2px 0 rgba(168, 93, 59, 0.8),
+                2px 2px 0 rgba(168, 93, 59, 0.8);
+            -webkit-text-stroke: calc(var(--u) * 2) rgba(201, 107, 67, 0.3);
+        }
+
+        .content-layer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(var(--u) * 40);
+        }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: calc(var(--u) * 180);
+            color: white;
+            margin: calc(var(--u) * 30) 0;
+            text-shadow: 
+                0 0 calc(var(--u) * 50) rgba(255, 255, 255, 0.6),
+                0 calc(var(--u) * 4) calc(var(--u) * 30) rgba(0, 0, 0, 0.6);
+        }
+
+        .message {
+            font-family: 'Lora', serif;
+            font-size: calc(var(--u) * 32);
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            line-height: 1.6;
+            max-width: calc(var(--u) * 900);
+            text-shadow: 0 2px calc(var(--u) * 10) rgba(0, 0, 0, 0.5);
+        }
+
+        .from {
+            font-family: 'Lora', serif;
+            font-size: calc(var(--u) * 28);
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: calc(var(--u) * 50);
+            font-style: italic;
+            text-shadow: 0 2px calc(var(--u) * 8) rgba(0, 0, 0, 0.5);
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: calc(var(--u) * 80);
+            color: white;
+            margin-top: calc(var(--u) * 10);
+            text-shadow: 
+                0 0 calc(var(--u) * 30) rgba(255, 255, 255, 0.5),
+                0 2px calc(var(--u) * 15) rgba(0, 0, 0, 0.5);
+        }
+
+        /* Heart sparkles on click */
+        .heart-sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 40px;
+            z-index: 9999;
+            animation: sparkle 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(0.8) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: calc(var(--n) * 30);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: calc(var(--n) * 20);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .nav-dots button {
+            width: calc(var(--n) * 12);
+            height: calc(var(--n) * 12);
+            border-radius: 50%;
+            border: calc(var(--n) * 2) solid white;
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.3s;
+            pointer-events: all;
+        }
+
+        .nav-dots button.active {
+            background: white;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 820px), (orientation: portrait) {
+            :root {
+                --mobile: 1;
+            }
+
+            .word {
+                font-size: calc(var(--u) * 280) !important;
+            }
+
+            .name {
+                font-size: calc(var(--u) * 140);
+            }
+
+            .message {
+                font-size: calc(var(--u) * 28);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage" id="stage">
+        <!-- Slide 1: Halith - Nandhana -->
+        <section class="slide active" data-index="0" style="background: linear-gradient(135deg, #F6A04D 0%, #E98242 100%);">
+            <div class="frame">
+                <div class="layer word-layer">
+                    <div class="word" id="word0">Halith - Nandhana</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Ha _ na fade -->
+        <section class="slide" data-index="1" style="background: linear-gradient(135deg, #FFC58F 0%, #F6A04D 100%);">
+            <div class="frame">
+                <div class="layer word-layer">
+                    <div class="word" id="word1">Ha - na</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Hana -->
+        <section class="slide" data-index="2" style="background: linear-gradient(135deg, #F9DCC1 0%, #FFC58F 100%);">
+            <div class="frame">
+                <div class="layer word-layer">
+                    <div class="word" id="word2">Hana</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: En Nandhana -->
+        <section class="slide" data-index="3" style="background: linear-gradient(135deg, #D99A78 0%, #C96B43 100%);">
+            <div class="frame">
+                <div class="layer word-layer">
+                    <div class="word" id="word3" style="font-family: 'Playfair Display', serif; font-weight: 900;">En Nandhana</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Birthday message -->
+        <section class="slide" data-index="4" style="background: linear-gradient(135deg, #E98242 0%, #A85D3B 100%);">
+            <div class="frame">
+                <div class="layer content-layer">
+                    <div class="word" style="font-size: calc(var(--u) * 120); font-family: 'Playfair Display', serif; font-weight: 900;">Happy Birthday</div>
+                    <div class="name">Nandhana</div>
+                    <div class="message">Wishing you a day filled with love, joy, and unforgettable moments. You make every day brighter.</div>
+                    <div class="from">With all my love,</div>
+                    <div class="signature">Halith</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="nav-dots" id="navDots">
+        <button aria-label="Slide 1" data-slide="0" class="active"></button>
+        <button aria-label="Slide 2" data-slide="1"></button>
+        <button aria-label="Slide 3" data-slide="2"></button>
+        <button aria-label="Slide 4" data-slide="3"></button>
+        <button aria-label="Slide 5" data-slide="4"></button>
+    </div>
+
+    <script>
+        // Setup units
+        function updateUnits() {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const u = Math.min(vw / 1440, vh / 900);
+            const n = Math.max(0.5, Math.min(vw / 1440, vh / 900, 1.3));
+            document.documentElement.style.setProperty('--u', `${u}px`);
+            document.documentElement.style.setProperty('--n', `${n}px`);
+            
+            const mobile = vw <= 820 || vh > vw;
+            document.documentElement.style.setProperty('--fy', mobile ? '8px' : '0px');
+        }
+        
+        updateUnits();
+        window.addEventListener('resize', updateUnits);
+
+        // State
+        let currentSlide = 0;
+        let transitioning = false;
+        let autoplayTimer = null;
+        let userInteractionTimer = null;
+
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dots button');
+        const totalSlides = slides.length;
+
+        // Auto advance
+        function startAutoplay() {
+            clearTimeout(autoplayTimer);
+            autoplayTimer = setTimeout(() => {
+                if (!document.hidden && !userInteractionTimer) {
+                    nextSlide();
+                }
+            }, 2600);
+        }
+
+        function pauseAutoplay() {
+            clearTimeout(userInteractionTimer);
+            userInteractionTimer = setTimeout(() => {
+                userInteractionTimer = null;
+            }, 6000);
+        }
+
+        // Slide transition
+        function goToSlide(targetIndex, direction = 1) {
+            if (transitioning || targetIndex === currentSlide) return;
+            
+            transitioning = true;
+            pauseAutoplay();
+
+            const current = slides[currentSlide];
+            const next = slides[targetIndex];
+
+            // Set up next slide
+            next.classList.add('next');
+            next.style.display = 'block';
+
+            // Animate
+            requestAnimationFrame(() => {
+                if (direction > 0) {
+                    current.style.clipPath = 'inset(0 100% 0 0)';
+                } else {
+                    current.style.clipPath = 'inset(0 0 0 100%)';
+                }
+
+                setTimeout(() => {
+                    current.classList.remove('active');
+                    current.style.clipPath = '';
+                    current.style.display = 'none';
+                    
+                    next.classList.add('active');
+                    next.classList.remove('next');
+                    
+                    currentSlide = targetIndex;
+                    updateDots();
+                    transitioning = false;
+                    startAutoplay();
+                }, 970);
+            });
+        }
+
+        function nextSlide() {
+            const target = (currentSlide + 1) % totalSlides;
+            goToSlide(target, 1);
+        }
+
+        function prevSlide() {
+            const target = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(target, -1);
+        }
+
+        function updateDots() {
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Event listeners
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const direction = index > currentSlide ? 1 : -1;
+                goToSlide(index, direction);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Swipe handling
+        let startX = 0, startY = 0;
+        document.getElementById('stage').addEventListener('pointerdown', (e) => {
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        document.addEventListener('pointerup', (e) => {
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) nextSlide();
+                else prevSlide();
+            }
+        });
+
+        // Heart sparkles on click
+        document.addEventListener('click', (e) => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-sparkle';
+            heart.textContent = Math.random() > 0.5 ? '🧡' : '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.setProperty('--tx', `${(Math.random() - 0.5) * 100}px`);
+            heart.style.setProperty('--ty', `${(Math.random() - 0.5) * 100}px`);
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        });
+
+        // Start
+        startAutoplay();
+    </script>
+</body>
+</html>

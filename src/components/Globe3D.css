@@ -1,0 +1,277 @@
+/* Continent Marker */
+.continent-marker {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.continent-marker:hover,
+.continent-marker:active {
+  transform: scale(1.15);
+}
+
+.continent-marker.selected {
+  transform: scale(1.2);
+}
+
+.marker-dot {
+  width: clamp(18px, 4vw, 24px);
+  height: clamp(18px, 4vw, 24px);
+  background: var(--marker-color, #FF6B6B);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.5),
+    0 0 20px var(--marker-color, #FF6B6B),
+    0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 0 3px rgba(255, 255, 255, 0.5),
+      0 0 20px var(--marker-color, #FF6B6B),
+      0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 
+      0 0 0 6px rgba(255, 255, 255, 0.3),
+      0 0 30px var(--marker-color, #FF6B6B),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.marker-label {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(13px, 3vw, 16px);
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, rgba(122, 48, 37, 0.95) 0%, rgba(90, 40, 32, 0.95) 100%);
+  padding: 0.5rem 1rem;
+  border-radius: 1.2rem;
+  white-space: nowrap;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(255, 255, 255, 0.2);
+  border: 2px solid #000000;
+  pointer-events: auto;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Photo Popup */
+.photo-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: clamp(1rem, 3vw, 2rem);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.photo-popup-content {
+  background: white;
+  border-radius: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  max-width: min(90vw, 500px);
+  width: 100%;
+  max-height: 85vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  animation: slideUp 0.4s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.photo-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: clamp(35px, 8vw, 45px);
+  height: clamp(35px, 8vw, 45px);
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 50%;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 300;
+  color: #7A3025;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-close:hover,
+.photo-close:active {
+  background: white;
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.photo-header {
+  padding: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+  color: white;
+}
+
+.photo-header h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+}
+
+.photo-image-container {
+  width: 100%;
+  height: auto;
+  min-height: 200px;
+  max-height: 70vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  position: relative;
+}
+
+.photo-image-container img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  display: block;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.photo-image-container img.photo-portrait {
+  transform: rotate(-90deg);
+  image-orientation: none;
+  width: auto;
+  height: 50vw;
+  max-height: 70vh;
+  max-width: none;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .photo-popup {
+    padding: 0.5rem;
+  }
+
+  .photo-popup-content {
+    max-width: 95vw;
+    max-height: 90vh;
+  }
+
+  .photo-image-container {
+    max-height: 70vh;
+  }
+
+  .photo-image-container img {
+    max-height: 70vh;
+    max-width: 100%;
+    image-orientation: from-image;
+  }
+
+  .marker-label {
+    font-size: 11px;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .marker-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .photo-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .photo-header h3 {
+    font-size: 2rem;
+  }
+
+  .photo-close {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .marker-label {
+    font-size: 10px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .photo-header h3 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+  .continent-marker:hover {
+    transform: none;
+  }
+
+  .continent-marker:active {
+    transform: scale(1.15);
+  }
+
+  .photo-close:hover {
+    transform: none;
+  }
+
+  .photo-close:active {
+    transform: scale(1.1);
+  }
+}

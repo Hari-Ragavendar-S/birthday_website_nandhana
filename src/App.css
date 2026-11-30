@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;600&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gradient-text {
+  background: linear-gradient(180deg, #FFD966 0%, #FFB347 50%, #FF8A32 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255, 179, 71, 0.5));
+}
+
+.text-stroke {
+  -webkit-text-stroke: 2px rgba(255, 138, 50, 0.4);
+  text-shadow: 
+    0 0 40px rgba(255, 179, 71, 0.6),
+    0 4px 25px rgba(0, 0, 0, 0.8),
+    -2px -2px 0 rgba(168, 93, 59, 0.8),
+    2px -2px 0 rgba(168, 93, 59, 0.8),
+    -2px 2px 0 rgba(168, 93, 59, 0.8),
+    2px 2px 0 rgba(168, 93, 59, 0.8);
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

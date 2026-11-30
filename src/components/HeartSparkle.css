@@ -1,0 +1,87 @@
+.heart-sparkle-container {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.heart {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.heart.orange {
+  fill: #FF8A32;
+  color: #FF8A32;
+}
+
+.heart.blue {
+  fill: #102B50;
+  color: #102B50;
+  stroke: #FF8A32;
+  stroke-width: 1;
+}
+
+.sparkle-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #F5B942;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #F5B942;
+  pointer-events: none;
+}
+
+.sparkle-1 {
+  top: -15px;
+  left: 50%;
+  animation: sparkleFloat 1.5s ease-out forwards;
+}
+
+.sparkle-2 {
+  top: 50%;
+  right: -15px;
+  animation: sparkleFloat 1.5s ease-out 0.1s forwards;
+}
+
+.sparkle-3 {
+  bottom: -15px;
+  left: 50%;
+  animation: sparkleFloat 1.5s ease-out 0.2s forwards;
+}
+
+.sparkle-4 {
+  top: 50%;
+  left: -15px;
+  animation: sparkleFloat 1.5s ease-out 0.3s forwards;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 20px), var(--ty, -20px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.sparkle-1 {
+  --tx: 0px;
+  --ty: -30px;
+}
+
+.sparkle-2 {
+  --tx: 30px;
+  --ty: 0px;
+}
+
+.sparkle-3 {
+  --tx: 0px;
+  --ty: 30px;
+}
+
+.sparkle-4 {
+  --tx: -30px;
+  --ty: 0px;
+}
