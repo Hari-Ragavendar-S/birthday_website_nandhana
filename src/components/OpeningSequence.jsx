@@ -22,11 +22,11 @@ export default function OpeningSequence({ onComplete }) {
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setStage(1), 2500),  // Show full names
-      setTimeout(() => setStage(2), 5000),  // Fade middle parts
-      setTimeout(() => setStage(3), 7500),  // Slide Ha + na → Hana
-      setTimeout(() => setStage(4), 10000), // Show "My Nandhana"
-      setTimeout(() => onComplete(), 12000) // Complete sequence
+      setTimeout(() => setStage(1), 1500),  // Show full names (reduced from 2500)
+      setTimeout(() => setStage(2), 3500),  // Fade middle parts (reduced from 5000)
+      setTimeout(() => setStage(3), 5500),  // Slide Ha + na → Hana (reduced from 7500)
+      setTimeout(() => setStage(4), 7500),  // Show "My Nandhana" (reduced from 10000)
+      setTimeout(() => onComplete(), 9500)  // Complete sequence (reduced from 12000)
     ]
 
     return () => timers.forEach(timer => clearTimeout(timer))
